@@ -9,7 +9,7 @@
 require_once 'api_handler.php';
 
 class NASAData {
-    private $api;
+    private NASAAPI $api;
     
     public function __construct() {
         $this->api = new NASAAPI();
@@ -17,8 +17,10 @@ class NASAData {
     
     /**
      * Format APOD data for display
+     * @param array $apodData Raw APOD data
+     * @return array Formatted data
      */
-    public function formatAPOD($apodData) {
+    public function formatAPOD(array $apodData): array {
         if (!$apodData['success']) {
             return ['error' => $apodData['error'] ?? 'Failed to fetch APOD'];
         }
@@ -37,8 +39,10 @@ class NASAData {
     
     /**
      * Format Mars Rover photos
+     * @param array $marsData Raw Mars data
+     * @return array Formatted photos
      */
-    public function formatMarsPhotos($marsData) {
+    public function formatMarsPhotos(array $marsData): array {
         if (!$marsData['success']) {
             return ['error' => $marsData['error'] ?? 'Failed to fetch Mars photos'];
         }
@@ -62,8 +66,10 @@ class NASAData {
     
     /**
      * Format Asteroid data
+     * @param array $asteroidData Raw asteroid data
+     * @return array Formatted asteroids
      */
-    public function formatAsteroids($asteroidData) {
+    public function formatAsteroids(array $asteroidData): array {
         if (!$asteroidData['success']) {
             return ['error' => $asteroidData['error'] ?? 'Failed to fetch asteroids'];
         }
@@ -91,8 +97,11 @@ class NASAData {
     
     /**
      * Save favorite item
+     * @param string $type Item type (apod, mars, asteroid)
+     * @param array $data Item data
+     * @return bool Success status
      */
-    public function saveFavorite($type, $data) {
+    public function saveFavorite(string $type, array $data): bool {
         $favorites = $this->getFavorites();
         
         // Check if already exists
@@ -114,13 +123,14 @@ class NASAData {
             $favorites = array_slice($favorites, -MAX_FAVORITES);
         }
         
-        return file_put_contents(FAVORITES_FILE, json_encode($favorites, JSON_PRETTY_PRINT));
+        return file_put_contents(FAVORITES_FILE, json_encode($favorites, JSON_PRETTY_PRINT)) !== false;
     }
     
     /**
      * Get all favorites
+     * @return array Favorites
      */
-    public function getFavorites() {
+    public function getFavorites(): array {
         if (!file_exists(FAVORITES_FILE)) {
             return [];
         }
@@ -130,13 +140,15 @@ class NASAData {
     
     /**
      * Remove favorite
+     * @param string $id Favorite ID
+     * @return bool Success status
      */
-    public function removeFavorite($id) {
+    public function removeFavorite(string $id): bool {
         $favorites = $this->getFavorites();
         $favorites = array_filter($favorites, function($fav) use ($id) {
             return $fav['id'] !== $id;
         });
-        return file_put_contents(FAVORITES_FILE, json_encode(array_values($favorites), JSON_PRETTY_PRINT));
+        return file_put_contents(FAVORITES_FILE, json_encode(array_values($favorites), JSON_PRETTY_PRINT)) !== false;
     }
 }
 ?>

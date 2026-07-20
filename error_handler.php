@@ -17,7 +17,7 @@ ini_set('error_log', __DIR__ . '/error_log.txt');
  * @param string $message Error message
  * @param array $context Additional context
  */
-function logAPIError($message, $context = []) {
+function logAPIError(string $message, array $context = []): void {
     $logEntry = [
         'timestamp' => date('Y-m-d H:i:s'),
         'message' => $message,
@@ -36,7 +36,7 @@ function logAPIError($message, $context = []) {
  * @param string $type Error type (error, warning, info)
  * @return string HTML error message
  */
-function showError($message, $type = 'error') {
+function showError(string $message, string $type = 'error'): string {
     $icons = [
         'error' => '❌',
         'warning' => '⚠️',
@@ -55,7 +55,7 @@ function showError($message, $type = 'error') {
 /**
  * Handle fatal errors
  */
-function handleFatalError() {
+function handleFatalError(): void {
     $error = error_get_last();
     if ($error && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR])) {
         logAPIError('Fatal Error', $error);
@@ -66,8 +66,9 @@ register_shutdown_function('handleFatalError');
 
 /**
  * Custom exception handler
+ * @param Throwable $exception
  */
-function handleException($exception) {
+function handleException(Throwable $exception): void {
     logAPIError('Exception: ' . $exception->getMessage(), [
         'file' => $exception->getFile(),
         'line' => $exception->getLine(),
