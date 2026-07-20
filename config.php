@@ -31,7 +31,7 @@ define('FAVORITES_FILE', __DIR__ . '/favorites.json');
  * @param array $params Query parameters
  * @return string Full URL with parameters
  */
-function getNasaEndpoint($endpoint, $params = []) {
+function getNasaEndpoint(string $endpoint, array $params = []): string {
     $baseUrl = NASA_API_BASE . $endpoint;
     $params['api_key'] = NASA_API_KEY;
     return $baseUrl . '?' . http_build_query($params);
@@ -39,11 +39,11 @@ function getNasaEndpoint($endpoint, $params = []) {
 
 /**
  * Get APOD URL
- * @param string $date Date (YYYY-MM-DD)
+ * @param string|null $date Date (YYYY-MM-DD)
  * @param bool $hd Use HD image
  * @return string APOD URL
  */
-function getApodUrl($date = null, $hd = true) {
+function getApodUrl(?string $date = null, bool $hd = true): string {
     $params = [
         'hd' => $hd ? 'True' : 'False'
     ];
@@ -57,11 +57,11 @@ function getApodUrl($date = null, $hd = true) {
  * Get Mars Rover URL
  * @param string $rover Rover name (curiosity, opportunity, spirit)
  * @param int $sol Martian sol
- * @param string $camera Camera type
+ * @param string|null $camera Camera type
  * @param int $page Page number
  * @return string Mars Rover URL
  */
-function getMarsUrl($rover = 'curiosity', $sol = 1000, $camera = null, $page = 1) {
+function getMarsUrl(string $rover = 'curiosity', int $sol = 1000, ?string $camera = null, int $page = 1): string {
     $params = [
         'sol' => $sol,
         'page' => $page
@@ -78,7 +78,7 @@ function getMarsUrl($rover = 'curiosity', $sol = 1000, $camera = null, $page = 1
  * @param string $endDate End date (YYYY-MM-DD)
  * @return string Asteroids URL
  */
-function getAsteroidsUrl($startDate, $endDate) {
+function getAsteroidsUrl(string $startDate, string $endDate): string {
     $params = [
         'start_date' => $startDate,
         'end_date' => $endDate
@@ -90,11 +90,11 @@ function getAsteroidsUrl($startDate, $endDate) {
  * Get Earth Imagery URL
  * @param float $lat Latitude
  * @param float $lon Longitude
- * @param string $date Date (YYYY-MM-DD)
- * @param int $dim Image dimension
+ * @param string|null $date Date (YYYY-MM-DD)
+ * @param float $dim Image dimension
  * @return string Earth imagery URL
  */
-function getEarthUrl($lat, $lon, $date = null, $dim = 0.15) {
+function getEarthUrl(float $lat, float $lon, ?string $date = null, float $dim = 0.15): string {
     $params = [
         'lat' => $lat,
         'lon' => $lon,
