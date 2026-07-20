@@ -1,4 +1,4 @@
-Steos How to Run:
+Steps How to Run:
 
 Download and install XAMPP.
 Open the XAMPP Control Panel.
