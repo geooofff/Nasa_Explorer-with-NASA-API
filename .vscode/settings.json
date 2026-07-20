@@ -1,0 +1,18 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "files.autoSave": "onFocusChange",
+  "intelephense.format.enable": true,
+  "intelephense.files.maxSize": 5000000,
+  "liveServer.settings.port": 5500,
+  "liveServer.settings.root": "/",
+  "liveServer.settings.NoBrowser": false,
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "php.validate.enable": true,
+  "php.validate.executablePath": "php",
+  "files.associations": {
+    "*.php": "php"
+  }
+}

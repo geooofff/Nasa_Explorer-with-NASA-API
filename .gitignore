@@ -1,0 +1,31 @@
+# PHP errors and logs
+*.log
+error_log
+
+# Cache files
+nasa_cache.json
+*.cache
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment files
+.env
+.env.local
+
+# Backup files
+*.bak
+*.tmp
+
+# Composer
+composer.lock
+vendor/
